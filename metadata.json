@@ -1,0 +1,7 @@
+{
+  "name": "mirza",
+  "description": "A multi-modal creative console for text, images, co-drawing, and video with Gemini models.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
