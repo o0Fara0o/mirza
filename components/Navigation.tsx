@@ -27,11 +27,11 @@ interface NavigationProps {
 
 export const Navigation: React.FC<NavigationProps> = ({ activeTab, onTabChange, onHelpClick }) => {
     return (
-        <header className="flex-shrink-0 mb-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-             <h1 className="text-xl font-bold text-gray-300 hidden sm:block truncate">
+        <header className="flex-shrink-0 mb-4 flex flex-col sm:flex-row justify-between items-center gap-4 px-4 py-3 bg-gradient-to-r from-gray-900 to-gray-800 rounded-lg shadow-lg">
+             <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 hidden sm:block truncate hover:opacity-80 transition-opacity">
                 Gemini Creative Console
              </h1>
-            <nav className="flex items-center gap-2 p-1.5 bg-gray-800/50 rounded-lg border border-gray-700">
+            <nav className="flex items-center gap-3 p-2 bg-black/30 rounded-xl backdrop-blur-sm border border-gray-700/50 shadow-inner">
                 {TABS.map((tab) => (
                     <button
                         key={tab.id}

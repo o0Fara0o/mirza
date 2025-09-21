@@ -2,11 +2,35 @@ import { GoogleGenAI, Modality, GenerateContentResponse, Type, Chat } from "@goo
 import { SegmentationMask } from '../features/pixshop/types';
 import { Asset, GeneratedCharacter, GeneratedScene, SeparationSuggestion } from "../types";
 
-if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable is not set.");
+const GEMINI_API_KEY = process.env.VITE_GEMINI_API_KEY;
+
+// Validate API key format
+const isValidApiKey = (key: string | undefined): boolean => {
+    return typeof key === 'string' && key.startsWith('AIza');
+};
+
+if (!isValidApiKey(GEMINI_API_KEY)) {
+    console.error("Invalid or missing Gemini API key. Please check your .env file.");
+    throw new Error("API key configuration error");
 }
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const ai = new GoogleGenAI({ 
+    apiKey: GEMINI_API_KEY
+});
+
+// Health check function to verify API connection
+export const checkApiConnection = async (): Promise<boolean> => {
+    try {
+        const response = await ai.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: 'Respond with "OK" if you can read this.'
+        });
+        return response.text.includes('OK');
+    } catch (error) {
+        console.error('API Connection check failed:', error);
+        return false;
+    }
+};
 
 // Re-export Chat type for use in components
 export type { Chat };

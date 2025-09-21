@@ -12,6 +12,11 @@ import { StoryCreator } from './features/storycreator/StoryCreator';
 import { HelpModal } from './components/HelpModal';
 
 const App: React.FC = () => {
+    console.log('Environment check:', {
+        VITE_GEMINI_API_KEY: process.env.VITE_GEMINI_API_KEY,
+        defined: !!process.env.VITE_GEMINI_API_KEY
+    });
+    
     const { project, setProject, isLoaded, selectProjectFolder, folderName, isSupported, saveStatus, manualSave } = useProjectPersistence({});
     const [activeTab, setActiveTab] = useState<TabID>('workbench');
     const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);

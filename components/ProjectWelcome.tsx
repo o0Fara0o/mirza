@@ -8,12 +8,12 @@ interface ProjectWelcomeProps {
 
 export const ProjectWelcome: React.FC<ProjectWelcomeProps> = ({ onSelectFolder, isSupported }) => {
     return (
-        <div className="h-screen w-screen bg-black flex items-center justify-center p-8">
-            <div className="text-center max-w-2xl">
-                <div className="inline-block p-4 bg-gray-800 border-2 border-dashed border-gray-700 rounded-full">
-                     <FolderIcon />
+        <div className="h-screen w-screen bg-gradient-to-b from-gray-900 to-black flex items-center justify-center p-8">
+            <div className="text-center max-w-2xl animate-fade-in">
+                <div className="inline-block p-6 bg-gradient-to-tr from-purple-500/10 to-pink-500/10 border-2 border-dashed border-purple-500/30 rounded-full shadow-lg shadow-purple-500/10 hover:shadow-purple-500/20 transition-all duration-300">
+                     <FolderIcon className="w-12 h-12 text-purple-400" />
                 </div>
-                <h1 className="mt-6 text-3xl font-bold text-gray-200">Welcome to the Gemini Creative Console</h1>
+                <h1 className="mt-8 text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Welcome to the Gemini Creative Console</h1>
                 
                 {isSupported ? (
                     <>
